@@ -1,13 +1,53 @@
-# Streamlit Demo: The Udacity Self-driving Car Image Browser
+# Self-Driving Steering App Instructions
 
-This project demonstrates the [Udacity self-driving-car dataset](https://github.com/udacity/self-driving-car) and [YOLO object detection](https://pjreddie.com/darknet/yolo) into an interactive [Streamlit](https://streamlit.io) app.
+This workspace now runs steering-angle inference through FastAPI and local ONNX
+Runtime. Triton is intentionally not part of the runtime path because Triton
+24.01 cannot load the current ONNX IR 10 export, while ONNX Runtime can.
 
-The complete demo is [implemented in less than 300 lines of Python](https://github.com/streamlit/demo-self-driving/blob/master/streamlit_app.py) and illustrates all the major building blocks of Streamlit.
+## Start Locally
 
-👈 **Please select _Run the App_ in the sidebar to start.**
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start_backend.ps1
+powershell -ExecutionPolicy Bypass -File scripts\start_frontend.ps1
+```
 
-### Questions? Comments?
+Backend:
 
-Please ask in the [Streamlit community](https://discuss.streamlit.io).
+```text
+http://localhost:8001
+```
 
+Frontend:
 
+```text
+http://localhost:8501
+```
+
+## Check The Backend
+
+```powershell
+Invoke-RestMethod http://localhost:8001/health
+Invoke-RestMethod http://localhost:8001/model/status
+Invoke-RestMethod http://localhost:8001/dataset/status
+```
+
+Expected model runtime is `onnx` when `models/model.onnx` exists.
+
+## Train Or Export
+
+```powershell
+python training.py --epochs 5 --batch-size 32
+```
+
+For a quick smoke export:
+
+```powershell
+python scripts\export_onnx_compatible.py
+```
+
+Artifacts:
+
+```text
+models/model.pth
+models/model.onnx
+```

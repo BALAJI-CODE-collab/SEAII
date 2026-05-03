@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-multipart
+opencv-python-headless
+numpy
+pandas
+streamlit
+requests
+pillow
+torch
+torchvision
+onnx
+onnxruntime
+transformers
+kaggle
