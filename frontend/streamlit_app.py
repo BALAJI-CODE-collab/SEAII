@@ -457,7 +457,7 @@ def get_status() -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
     try:
         health = requests.get(f"{API_BASE_URL}/health", timeout=5)
         health.raise_for_status()
-        dataset = requests.get(f"{API_BASE_URL}/dataset/status", timeout=5)
+        dataset = requests.get(f"{API_BASE_URL}/dataset/status", timeout=30)
         dataset.raise_for_status()
         return health.json(), dataset.json()
     except requests.exceptions.RequestException:
