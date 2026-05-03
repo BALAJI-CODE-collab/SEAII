@@ -16,7 +16,9 @@ import streamlit as st
 ROOT_DIR = Path(__file__).resolve().parents[1]
 IMAGE_DIR = ROOT_DIR / "images"
 
-API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8001")
+API_BASE_URL = os.getenv("API_BASE_URL")
+if not API_BASE_URL:
+    raise ValueError("API_BASE_URL is not set")
 PREDICT_URL = f"{API_BASE_URL}/predict"
 BATCH_URL = f"{API_BASE_URL}/predict/batch"
 BENCHMARK_URL = f"{API_BASE_URL}/benchmark"
